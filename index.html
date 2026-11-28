@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benny PDF · free, private PDF tools</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='3' width='20' height='26' rx='3' fill='%23d9412b'/%3E%3Cpath d='M11 12h10M11 17h10M11 22h6' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
-<meta name="description" content="Free PDF tools that run in your browser. Merge, split, organize, compress, and convert images and PDFs. Your files never leave your device.">
+<meta name="description" content="Free PDF tools that run in your browser. Edit, sign, merge, split, compress, and convert Word and images to PDF. Your files never leave your device.">
+<meta property="og:title" content="Benny PDF · free PDF tools that never upload your files">
+<meta property="og:description" content="Edit, sign, merge, split, compress and convert PDFs in your browser. No sign-up, no limits, no uploads.">
+<meta property="og:image" content="https://jitesh1995.github.io/benny-pdf/docs/og.png">
+<meta property="og:url" content="https://jitesh1995.github.io/benny-pdf/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light dark;
   --bg:light-dark(#fbfaf7,#121316);--card:light-dark(#ffffff,#1b1d21);--ink:light-dark(#16181d,#eceae5);
@@ -17,7 +23,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-ap
 header{padding:36px 0 18px}
 h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
 h1 span{color:var(--accent)}
-.brand{font-weight:800;font-size:20px;letter-spacing:-.01em;margin-bottom:18px}.brand span{color:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{font-weight:800;font-size:20px;letter-spacing:-.01em}.gh{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;background:var(--card)}.gh:hover{border-color:var(--ink)}.brand span{color:var(--accent)}
 .lede{margin:8px 0 0;color:var(--muted);max-width:60ch}
 .badge{display:inline-flex;gap:8px;align-items:center;margin-top:14px;padding:6px 12px;border-radius:999px;background:var(--soft);font-size:14px}
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
@@ -104,7 +110,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <body>
 <div class="wrap">
 <header>
-  <div class="brand">Benny <span>PDF</span></div>
+  <div class="top"><div class="brand">Benny <span>PDF</span></div><a class="gh" href="https://github.com/jitesh1995/benny-pdf">★ Star on GitHub</a></div>
   <h1>Free PDF tools that <span>never upload</span> your files</h1>
   <p class="lede">Edit, merge, split, compress and convert PDFs (even Word files) right in your browser. No sign-up, no limits, no watermarks.</p>
   <div class="badge"><i></i> Everything runs on your device. Nothing is sent to a server.</div>
@@ -116,6 +122,8 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   <button role="tab" data-t="edit">Edit PDF</button>
   <button role="tab" data-t="word2pdf">Word → PDF</button>
   <button role="tab" data-t="organize">Rotate &amp; reorder</button>
+  <button role="tab" data-t="pagenum">Page numbers</button>
+  <button role="tab" data-t="watermark">Watermark</button>
   <button role="tab" data-t="compress">Compress</button>
   <button role="tab" data-t="img2pdf">Images → PDF</button>
   <button role="tab" data-t="pdf2img">PDF → Images</button>
@@ -237,6 +245,39 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   <div id="w2stage" aria-hidden="true"></div>
 </section>
 
+<section class="panel" id="pagenum">
+  <h2>Add page numbers</h2>
+  <p>Number every page, like "3" or "Page 3 of 10".</p>
+  <label class="drop"><b>Drop a PDF here</b><small>or click to choose</small><input type="file" accept="application/pdf,.pdf"></label>
+  <ul class="list"></ul>
+  <div class="row">
+    <label class="f">Position<select id="pnPos">
+      <option value="bc" selected>Bottom center</option><option value="br">Bottom right</option><option value="bl">Bottom left</option>
+      <option value="tc">Top center</option><option value="tr">Top right</option><option value="tl">Top left</option>
+    </select></label>
+    <label class="f">Style<select id="pnFmt"><option value="n">3</option><option value="pn" selected>Page 3 of 10</option><option value="nn">3 / 10</option></select></label>
+    <label class="f">Size<select id="pnSize"><option>9</option><option selected>11</option><option>14</option></select></label>
+    <label class="f">Start at<input type="text" id="pnStart" value="1" inputmode="numeric" style="min-width:80px;width:80px"></label>
+    <button class="go" disabled>Add numbers</button>
+  </div>
+  <div class="bar"><i></i></div><div class="status" aria-live="polite"></div>
+</section>
+
+<section class="panel" id="watermark">
+  <h2>Add a watermark</h2>
+  <p>Stamp text like "CONFIDENTIAL" or "DRAFT" across every page.</p>
+  <label class="drop"><b>Drop a PDF here</b><small>or click to choose</small><input type="file" accept="application/pdf,.pdf"></label>
+  <ul class="list"></ul>
+  <div class="row">
+    <label class="f">Text<input type="text" id="wmText" value="CONFIDENTIAL" maxlength="40"></label>
+    <label class="f">Style<select id="wmStyle"><option value="diag" selected>Diagonal, large</option><option value="flat">Straight, centered</option><option value="corner">Small, bottom right</option></select></label>
+    <label class="f">Strength<select id="wmOp"><option value="0.12">Light</option><option value="0.22" selected>Medium</option><option value="0.4">Strong</option></select></label>
+    <label class="f">Color<select id="wmColor"><option value="0.5,0.5,0.5">Gray</option><option value="0.8,0.1,0.1">Red</option><option value="0.1,0.2,0.7">Blue</option></select></label>
+    <button class="go" disabled>Add watermark</button>
+  </div>
+  <div class="bar"><i></i></div><div class="status" aria-live="polite"></div>
+</section>
+
 <dialog id="sigDlg">
   <h3 style="margin:0 0 8px">Draw your signature</h3>
   <canvas id="sigPad"></canvas>
@@ -246,9 +287,9 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <div class="how">
   <div><b>Private by design</b>Your files are processed by your own browser. They are never uploaded, stored or seen by anyone.</div>
   <div><b>Free, no limits</b>No account, no daily caps, no watermarks. Works offline once the page has loaded.</div>
-  <div><b>Open source</b>Built on pdf-lib, Mozilla's PDF.js and JSZip.</div>
+  <div><b>Open source</b>Free and open source. Built on pdf-lib, Mozilla's PDF.js, JSZip, docx-preview and html2canvas.</div>
 </div>
-<footer>Benny PDF · a free hobby project by Benny.</footer>
+<footer>Benny PDF · a free hobby project by Benny · <a href="https://github.com/jitesh1995/benny-pdf">Source code on GitHub</a></footer>
 </div>
 
 <script src="vendor/pdf-lib.min.js"></script>
@@ -589,7 +630,8 @@ const editor = (() => {
         el.w = Math.max(12, Math.min(pg.w - el.x, ow + dx));
         el.h = el.keep ? el.w * el.keep : Math.max(8, Math.min(pg.h - el.y, oh + dy));
       } else {
-        el.x = Math.max(0, Math.min(pg.w - 10, ox + dx)); el.y = Math.max(0, Math.min(pg.h - 10, oy + dy));
+        const mw = el.type === 'text' ? 20 : el.w, mh = el.type === 'text' ? 14 : el.h;
+        el.x = Math.max(0, Math.min(pg.w - mw, ox + dx)); el.y = Math.max(0, Math.min(pg.h - mh, oy + dy));
       }
       place(el);
     };
@@ -748,6 +790,76 @@ const editor = (() => {
 
   return { open };
 })();
+
+/* ---------- page numbers & watermark ---------- */
+const cleanTxt = s => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/[^\x20-\x7E -ÿ]/g, '?');
+// box of the page as the reader sees it, plus rotation, so stamps sit upright on rotated pages
+function viewBox(pg) {
+  const { x, y, width, height } = pg.getCropBox(), rot = ((pg.getRotation().angle % 360) + 360) % 360;
+  return { x, y, width, height, rot, vw: rot % 180 ? height : width, vh: rot % 180 ? width : height };
+}
+// map a point in "as viewed" coordinates (origin bottom-left) into page space
+function toPage(b, vx, vy) {
+  switch (b.rot) {
+    case 90: return [b.x + b.width - vy, b.y + vx];
+    case 180: return [b.x + b.width - vx, b.y + b.height - vy];
+    case 270: return [b.x + vy, b.y + b.height - vx];
+    default: return [b.x + vx, b.y + vy];
+  }
+}
+{
+  const p = document.getElementById('pagenum'), u = ui(p), fl = fileList(p, 1);
+  dropzone(p, isPdf, false, fs => fl.add(fs, true));
+  u.go.addEventListener('click', () => run(u, async () => {
+    const f = fl.get()[0], doc = await PDFDocument.load(await f.arrayBuffer()), font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+    const pos = document.getElementById('pnPos').value, fmt = document.getElementById('pnFmt').value;
+    const size = +document.getElementById('pnSize').value, start = Math.max(0, parseInt(document.getElementById('pnStart').value, 10) || 1);
+    const pages = doc.getPages(), total = pages.length + start - 1;
+    pages.forEach((pg, i) => {
+      const n = i + start, txt = fmt === 'n' ? `${n}` : fmt === 'nn' ? `${n} / ${total}` : `Page ${n} of ${total}`;
+      const b = viewBox(pg), w = font.widthOfTextAtSize(txt, size), m = 28;
+      const vx = pos[1] === 'l' ? m : pos[1] === 'r' ? b.vw - m - w : (b.vw - w) / 2;
+      const vy = pos[0] === 'b' ? m - size * 0.25 : b.vh - m - size * 0.75;
+      const [x, y] = toPage(b, vx, vy);
+      pg.drawText(txt, { x, y, size, font, color: PDFLib.rgb(0.25, 0.25, 0.25), rotate: degrees(b.rot) });
+    });
+    const out = await doc.save();
+    download(out, stem(f.name) + '_numbered.pdf', 'application/pdf');
+    u.msg(`Done. Numbered ${pages.length} pages.`, 'ok');
+  }));
+}
+{
+  const p = document.getElementById('watermark'), u = ui(p), fl = fileList(p, 1);
+  dropzone(p, isPdf, false, fs => fl.add(fs, true));
+  u.go.addEventListener('click', () => run(u, async () => {
+    const txt = cleanTxt(document.getElementById('wmText').value.trim());
+    if (!txt) throw new Error('Type the watermark text first.');
+    const f = fl.get()[0], doc = await PDFDocument.load(await f.arrayBuffer()), font = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+    const style = document.getElementById('wmStyle').value, opacity = +document.getElementById('wmOp').value;
+    const color = PDFLib.rgb(...document.getElementById('wmColor').value.split(',').map(Number));
+    const pages = doc.getPages();
+    pages.forEach(pg => {
+      const b = viewBox(pg);
+      let size, angle, vx, vy;
+      if (style === 'corner') {
+        size = 12; angle = 0; vx = b.vw - 28 - font.widthOfTextAtSize(txt, size); vy = 24;
+      } else {
+        angle = style === 'diag' ? Math.atan2(b.vh, b.vw) * 180 / Math.PI : 0;
+        const room = style === 'diag' ? Math.hypot(b.vw, b.vh) * 0.62 : b.vw * 0.8;
+        size = Math.min(110, room / (font.widthOfTextAtSize(txt, 1)));
+        const w = font.widthOfTextAtSize(txt, size), h = size * 0.7, r = angle * Math.PI / 180;
+        // start point so the text's center lands on the page center
+        vx = b.vw / 2 - (w / 2) * Math.cos(r) + (h / 2) * Math.sin(r);
+        vy = b.vh / 2 - (w / 2) * Math.sin(r) - (h / 2) * Math.cos(r);
+      }
+      const [x, y] = toPage(b, vx, vy);
+      pg.drawText(txt, { x, y, size, font, color, opacity, rotate: degrees(b.rot + angle) });
+    });
+    const out = await doc.save();
+    download(out, stem(f.name) + '_watermarked.pdf', 'application/pdf');
+    u.msg(`Done. Watermarked ${pages.length} pages.`, 'ok');
+  }));
+}
 
 /* ---------- word -> pdf ---------- */
 {

@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Benny PDF · free, private PDF tools</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='3' width='20' height='26' rx='3' fill='%23d9412b'/%3E%3Cpath d='M11 12h10M11 17h10M11 22h6' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="description" content="Free PDF tools that run in your browser. Edit, sign, merge, split, compress, and convert Word and images to PDF. Your files never leave your device.">
@@ -473,7 +475,7 @@ function parseRanges(text, total) {
   dropzone(p, isPdf, false, async fs => {
     file = fs[0]; pages = []; thumbs = []; grid.innerHTML = ''; u.msg('Loading pages…'); u.go.disabled = true;
     try {
-      const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+      const pdf = await pdfjsLib.getDocument({ isEvalSupported: false, data: new Uint8Array(await file.arrayBuffer()) }).promise;
       pages = Array.from({ length: pdf.numPages }, (_, i) => ({ src: i, rot: 0 }));
       render();
       for (let i = 0; i < pdf.numPages; i++) {
@@ -498,7 +500,7 @@ function parseRanges(text, total) {
 
 /* ---------- render pages to images (shared) ---------- */
 async function renderPages(file, scale, type, quality, each, u) {
-  const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  const pdf = await pdfjsLib.getDocument({ isEvalSupported: false, data: new Uint8Array(await file.arrayBuffer()) }).promise;
   for (let i = 1; i <= pdf.numPages; i++) {
     const page = await pdf.getPage(i), base = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale });
     const c = document.createElement('canvas'); c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
@@ -686,7 +688,7 @@ const editor = (() => {
     bytes = new Uint8Array(data); name = stem(fname || 'document'); els = []; sel = null; pages = [];
     wrap.innerHTML = ''; wrap.hidden = false; tb.hidden = false; u.go.disabled = true; u.msg('Loading pages…');
     try {
-      const pdf = await pdfjsLib.getDocument({ data: bytes.slice() }).promise;
+      const pdf = await pdfjsLib.getDocument({ isEvalSupported: false, data: bytes.slice() }).promise;
       const avail = Math.max(260, wrap.clientWidth - 24), dpr = Math.min(2, window.devicePixelRatio || 1);
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i), base = page.getViewport({ scale: 1 });

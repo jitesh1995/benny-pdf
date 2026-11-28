@@ -2,7 +2,9 @@
 
 Free PDF tools that run entirely in the visitor's browser. Files are never uploaded.
 
-**Tools:** merge, split, rotate / delete / reorder pages, compress, images → PDF, PDF → images.
+**Tools:** edit PDF (add text, white-out, highlight, signature, image), Word → PDF, merge, split, rotate / delete / reorder pages, compress, images → PDF, PDF → images.
+
+**Live site:** https://jitesh1995.github.io/benny-pdf/
 
 It's a static site (just `index.html` + the `vendor/` folder), so it can be hosted free with no server.
 
@@ -31,8 +33,9 @@ then open http://localhost:8000
 - pdf-lib 1.17.1 (MIT)
 - PDF.js 3.11.174 by Mozilla (Apache 2.0)
 - JSZip 3.10.1 (MIT)
+- docx-preview 0.3.5 (Apache 2.0)
+- html2canvas 1.4.1 (MIT)
 
 ## Ideas for next features
 - Add page numbers or a watermark
-- Sign a PDF (draw a signature and place it)
-- Word ↔ PDF (needs a small server with LibreOffice, see the local Flask version)
+- PDF → Word

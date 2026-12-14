@@ -83,6 +83,17 @@ python -m http.server 8000
 # open http://localhost:8000
 ```
 
+### Checks
+
+Every push and pull request runs two quick checks in GitHub Actions (`.github/workflows/ci.yml`): [html-validate](https://html-validate.org/) on `index.html`, and [ESLint](https://eslint.org/) on the app's inline JavaScript (via `eslint-plugin-html`). The vendored libraries in `vendor/` are third-party and not linted. Run the checks locally with:
+
+```bash
+npm ci
+npm run lint
+```
+
+`package.json` only lists these dev tools; nothing from `node_modules` is shipped to the site.
+
 Want your own copy online? Fork this repo, then go to **Settings → Pages → Deploy from a branch → main**. It's free, with no credit card.
 
 ## Limitations

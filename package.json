@@ -1,0 +1,17 @@
+{
+  "name": "benny-pdf",
+  "private": true,
+  "description": "Dev-only tooling for checks. The site itself has no build step; third-party libraries are vendored in vendor/.",
+  "scripts": {
+    "lint:html": "html-validate index.html",
+    "lint:js": "eslint index.html",
+    "lint": "npm run lint:html && npm run lint:js"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "eslint": "9.39.1",
+    "eslint-plugin-html": "8.1.3",
+    "globals": "15.15.0",
+    "html-validate": "9.7.1"
+  }
+}

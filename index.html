@@ -760,7 +760,7 @@ const editor = (() => {
   });
 
   /* save */
-  const clean = s => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/…/g, '...').replace(/[^\x20-\x7E -ÿ]/g, '?');
+  const clean = s => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/…/g, '...').replace(/[^\x20-\x7E\u00A0-\u00FF]/g, '?');
   u.go.addEventListener('click', () => run(u, async () => {
     const doc = await PDFDocument.load(bytes), font = await doc.embedFont(PDFLib.StandardFonts.Helvetica), docPages = doc.getPages();
     const rect = (pg, el) => {
@@ -794,7 +794,7 @@ const editor = (() => {
 })();
 
 /* ---------- page numbers & watermark ---------- */
-const cleanTxt = s => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/[^\x20-\x7E -ÿ]/g, '?');
+const cleanTxt = s => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/[^\x20-\x7E\u00A0-\u00FF]/g, '?');
 // box of the page as the reader sees it, plus rotation, so stamps sit upright on rotated pages
 function viewBox(pg) {
   const { x, y, width, height } = pg.getCropBox(), rot = ((pg.getRotation().angle % 360) + 360) % 360;

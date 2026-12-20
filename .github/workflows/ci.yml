@@ -12,7 +12,7 @@ permissions:
 jobs:
   lint:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,3 +24,9 @@ jobs:
         run: npm run lint:html
       - name: Lint JavaScript
         run: npm run lint:js
+      # vendor/ is served to users as-is, so check it is exactly what the manifest records...
+      - name: Verify vendored libraries (hashes)
+        run: npm run verify:vendor
+      # ...and that the recorded hashes match the official npm releases (supply-chain provenance).
+      - name: Verify vendored libraries against npm
+        run: npm run verify:vendor:upstream

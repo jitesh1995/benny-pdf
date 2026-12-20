@@ -25,4 +25,13 @@ export default [
       },
     },
   },
+  {
+    // Node build/check scripts (not shipped to the site).
+    files: ["scripts/**/*.mjs"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: "module",
+      globals: globals.node,
+    },
+  },
 ];

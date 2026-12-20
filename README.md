@@ -85,7 +85,7 @@ python -m http.server 8000
 
 ### Checks
 
-Every push and pull request runs two quick checks in GitHub Actions (`.github/workflows/ci.yml`): [html-validate](https://html-validate.org/) on `index.html`, and [ESLint](https://eslint.org/) on the app's inline JavaScript (via `eslint-plugin-html`). The vendored libraries in `vendor/` are third-party and not linted. Run the checks locally with:
+Every push and pull request runs quick checks in GitHub Actions (`.github/workflows/ci.yml`): [html-validate](https://html-validate.org/) on `index.html`, and [ESLint](https://eslint.org/) on the app's inline JavaScript (via `eslint-plugin-html`). The vendored libraries in `vendor/` are third-party and not linted. Run the checks locally with:
 
 ```bash
 npm ci
@@ -93,6 +93,13 @@ npm run lint
 ```
 
 `package.json` only lists these dev tools; nothing from `node_modules` is shipped to the site.
+
+The vendored libraries are pinned in [`vendor-manifest.json`](vendor-manifest.json) (package, version, license and SHA-256 for each file). CI fails if a file in `vendor/` is edited, added or removed without updating the manifest, and it also downloads each release from npm to confirm the files are unmodified upstream copies:
+
+```bash
+npm run verify:vendor            # offline hash check
+npm run verify:vendor:upstream   # also compare with the official npm releases
+```
 
 Want your own copy online? Fork this repo, then go to **Settings → Pages → Deploy from a branch → main**. It's free, with no credit card.
 
